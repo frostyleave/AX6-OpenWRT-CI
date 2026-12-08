@@ -1,4 +1,5 @@
-> fork自https://github.com/VIKINGYFY/OpenWRT-CI；本仓库已改造为只编译 Redmi AX6；设备、包排除和发布说明见 [README-AX6.md](README-AX6.md)。
+> fork自https://github.com/VIKINGYFY/OpenWRT-CI
+> 本仓库已改造为只编译 Redmi AX6；设备、包排除和发布说明见 [README-AX6.md](README-AX6.md)。
 
 # 高质量<免费>交流群
 
