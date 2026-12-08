@@ -1,3 +1,5 @@
+> 本仓库已改造为只编译 Redmi AX6；设备、包排除和发布说明见 [README-AX6.md](README-AX6.md)。
+
 # 高质量<免费>交流群
 
 [IPQ技术讨论群](https://qm.qq.com/q/v7nMhzB4oU)

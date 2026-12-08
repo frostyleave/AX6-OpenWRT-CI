@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: MIT
+# AX6-only build for Redmi AX6 (qualcommax / ipq807x)
+
+name: AX6
+
+on:
+  # Daily build after Auto-Clean (same lifecycle as upstream QCA-ALL)
+  workflow_run:
+    workflows: ["Auto-Clean"]
+    types:
+      - completed
+  # Manual build
+  workflow_dispatch:
+    inputs:
+      PACKAGE:
+        description: 'Extra package config lines, separate multiple lines with \\n'
+        required: false
+        type: string
+      TEST:
+        description: 'Only generate .config, do not compile firmware'
+        default: false
+        required: false
+        type: boolean
+
+permissions: write-all
+
+concurrency:
+  group: ax6-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Redmi-AX6
+    strategy:
+      fail-fast: false
+      matrix:
+        CONFIG: [IPQ807X-AX6]
+        SOURCE: [VIKINGYFY/immortalwrt]
+        BRANCH: [owrt]
+
+    uses: ./.github/workflows/WRT-CORE.yml
+    with:
+      WRT_CONFIG: ${{ matrix.CONFIG }}
+      WRT_THEME: vantage
+      WRT_NAME: OWRT
+      # Wi-Fi name/password and router login follow upstream QCA-ALL defaults.
+      WRT_SSID: OWRT
+      WRT_WORD: '12345678'
+      # Match the upstream QCA-ALL default LAN address.
+      WRT_IP: 192.168.10.1
+      WRT_PW: 无
+      WRT_REPO: https://github.com/${{ matrix.SOURCE }}.git
+      WRT_BRANCH: ${{ matrix.BRANCH }}
+      WRT_SOURCE: ${{ matrix.SOURCE }}
+      WRT_PACKAGE: ${{ inputs.PACKAGE }}
+      WRT_TEST: ${{ inputs.TEST || false }}
