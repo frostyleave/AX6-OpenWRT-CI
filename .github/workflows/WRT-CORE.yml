@@ -293,7 +293,6 @@ jobs:
           tag_name: ${{env.WRT_CONFIG}}-${{env.WRT_INFO}}-${{env.WRT_BRANCH}}-${{env.WRT_DATE}}
           files: ./wrt/upload/*.*
           body: |
-            这是 Redmi AX6 专用固件包。
             请选择与你的设备布局匹配的镜像：stock layout / non-stock。
 
             全系带开源硬件加速，别问了！

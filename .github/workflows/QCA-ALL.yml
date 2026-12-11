@@ -35,7 +35,8 @@ jobs:
       fail-fast: false
       #max-parallel: 3
       matrix:
-        CONFIG: [IPQ60XX-WIFI-YES, IPQ60XX-WIFI-NO, IPQ807X-WIFI-YES, IPQ807X-WIFI-NO]
+        #定时任务（Auto-Clean 完成后）仅编译 IPQ807X-WIFI-YES；手动触发仍编译全部配置
+        CONFIG: ${{ (github.event_name == 'workflow_run' && fromJSON('["IPQ807X-WIFI-YES"]')) || fromJSON('["IPQ60XX-WIFI-YES", "IPQ60XX-WIFI-NO", "IPQ807X-WIFI-YES", "IPQ807X-WIFI-NO"]') }}
         SOURCE: [VIKINGYFY/immortalwrt]
         BRANCH: [owrt]
 
